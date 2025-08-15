@@ -1,0 +1,70 @@
+/* Basic body styling */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Container for quiz sections with a transition effect */
+.quiz-container {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Styling for option buttons */
+.option-btn {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.option-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Style for a correct answer */
+.correct {
+    background-color: #22c55e !important; /* Tailwind green-500 */
+    color: white !important;
+    border-color: #16a34a; /* Tailwind green-600 */
+}
+
+/* Style for an incorrect answer */
+.incorrect {
+    background-color: #ef4444 !important; /* Tailwind red-500 */
+    color: white !important;
+    border-color: #dc2626; /* Tailwind red-600 */
+}
+
+/* Disable pointer events and reduce opacity for answered questions */
+.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Animation for sliding in new questions */
+.slide-in {
+    animation: slideIn 0.5s forwards;
+}
+
+/* Animation for sliding out old questions */
+.slide-out {
+    animation: slideOut 0.5s forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+}
